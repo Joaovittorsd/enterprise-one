@@ -1,0 +1,47 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35707.178
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InnovaCode.API", "InnovaCode.API\InnovaCode.API.csproj", "{047C156E-83A5-4B63-8A2F-07D0C02F5988}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Itens de Solução", "Itens de Solução", "{D7051C36-E4F2-4B2F-922E-293E28431F49}"
+	ProjectSection(SolutionItems) = preProject
+		.env = .env
+		.gitignore = .gitignore
+		LICENSE.txt = LICENSE.txt
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InnovaCode.Core", "InnovaCode.Core\InnovaCode.Core.csproj", "{2B86D65D-D98D-4982-AC30-B92895680EBF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InnovaCode.Data", "InnovaCode.Data\InnovaCode.Data.csproj", "{FE21D4E5-4726-4C67-B235-D7AF667AFB51}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InnovaCode.Domain", "InnovaCode.Domain\InnovaCode.Domain.csproj", "{F8AC9C96-6627-4747-8347-BA74AD428407}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{047C156E-83A5-4B63-8A2F-07D0C02F5988}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{047C156E-83A5-4B63-8A2F-07D0C02F5988}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{047C156E-83A5-4B63-8A2F-07D0C02F5988}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{047C156E-83A5-4B63-8A2F-07D0C02F5988}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B86D65D-D98D-4982-AC30-B92895680EBF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B86D65D-D98D-4982-AC30-B92895680EBF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B86D65D-D98D-4982-AC30-B92895680EBF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B86D65D-D98D-4982-AC30-B92895680EBF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FE21D4E5-4726-4C67-B235-D7AF667AFB51}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FE21D4E5-4726-4C67-B235-D7AF667AFB51}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FE21D4E5-4726-4C67-B235-D7AF667AFB51}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FE21D4E5-4726-4C67-B235-D7AF667AFB51}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F8AC9C96-6627-4747-8347-BA74AD428407}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F8AC9C96-6627-4747-8347-BA74AD428407}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F8AC9C96-6627-4747-8347-BA74AD428407}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F8AC9C96-6627-4747-8347-BA74AD428407}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
