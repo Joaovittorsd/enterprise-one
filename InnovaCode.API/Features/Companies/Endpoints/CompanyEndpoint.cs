@@ -1,11 +1,6 @@
-﻿using InnovaCode.API.Features.Companies.Mappers;
-using InnovaCode.API.Features.Companies.Requests;
+﻿using InnovaCode.API.Features.Companies.Requests;
 using InnovaCode.API.Features.Companies.Services;
-using InnovaCode.Core.Models;
-using InnovaCode.Data.Repositories;
-using InnovaCode.Domain;
 using Microsoft.AspNetCore.Mvc;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace InnovaCode.API.Features.Companies.Endpoints;
 
@@ -13,7 +8,8 @@ public static class CompanyEndpoint
 {
     public static void AddEndpointCompany(this WebApplication app)
     {
-        var groupBuilder = app.MapGroup("companies")
+        var group = app.MapGroup("companies")
+            .RequireAuthorization()
             .WithTags("Companies");
 
         /// <summary>
@@ -31,8 +27,9 @@ public static class CompanyEndpoint
         /// Retorna uma lista de <see cref="CompanyResponse"/> representando as empresas cadastradas.
         /// Se não houver empresas, retorna um array vazio.
         /// </returns>
+        /// <returns>Resposta HTTP indicando o resultado da operação.</returns>
         /// <response code="200">Lista de empresas retornada com sucesso</response>
-        groupBuilder.MapGet("", async (
+        group.MapGet("", async (
             [FromServices] CompanyService service,
             [FromQuery] int skip = 0,
             [FromQuery] int take = 50
@@ -54,9 +51,10 @@ public static class CompanyEndpoint
         /// <returns>
         /// Retorna um <see cref="CompanyResponse"/> com os dados da empresa correspondente ao ID fornecido.
         /// </returns>
+        /// <returns>Resposta HTTP indicando o resultado da operação.</returns>
         /// <response code="200">Empresa encontrada e retornada com sucesso.</response>
         /// <response code="404">Empresa não encontrada.</response>
-        groupBuilder.MapGet("{id}", async (
+        group.MapGet("{id}", async (
             [FromServices] CompanyService service, 
             Guid id
         ) =>
@@ -80,8 +78,9 @@ public static class CompanyEndpoint
         /// <returns>
         /// Retorna um <see cref="Company"/> com o ID gerado e os dados fornecidos.
         /// </returns>
+        /// <returns>Resposta HTTP indicando o resultado da operação.</returns>
         /// <response code="201">Empresa criada com sucesso</response>
-        groupBuilder.MapPost("", async (
+        group.MapPost("", async (
             [FromServices] CompanyService service,
             [FromBody] CompanyRequest request
         ) =>
@@ -90,7 +89,22 @@ public static class CompanyEndpoint
             return Results.Ok(company);
         });
 
-        groupBuilder.MapPut("",async (
+        /// <summary>
+        /// Atualiza os dados de uma empresa existente.
+        /// </summary>
+        /// <remarks>
+        /// Este endpoint recebe um objeto <see cref="CompanyEditRequest"/> contendo os novos dados da empresa.  
+        /// Caso a empresa não seja encontrada pelo <c>Id</c>, retorna <c>404 NotFound</c>.  
+        /// </remarks>
+        /// <param name="request">Objeto com os dados a serem atualizados da empresa</param>
+        /// <param name="service">Instância de <see cref="CompanyService"/> para acessar a lógica de negócio</param>
+        /// <returns>
+        /// Retorna <see cref="CompanyResponse"/> atualizado em caso de sucesso.  
+        /// </returns>
+        /// <returns>Resposta HTTP indicando o resultado da operação.</returns>
+        /// <response code="200">Empresa atualizada com sucesso</response>
+        /// <response code="404">Empresa não encontrada</response>
+        group.MapPut("",async (
             [FromServices] CompanyService service,
             [FromBody] CompanyEditRequest request
         ) =>
@@ -101,7 +115,20 @@ public static class CompanyEndpoint
             return Results.Ok(updatedCompany);
         });
 
-        groupBuilder.MapDelete("{id}", async (
+        /// <summary>
+        /// Remove uma empresa existente pelo identificador.
+        /// </summary>
+        /// <remarks>
+        /// Este endpoint recebe o <c>Id</c> da empresa e tenta removê-la do sistema.  
+        /// Caso a empresa não seja encontrada, retorna <c>404 NotFound</c>.  
+        /// Em caso de sucesso, retorna <c>204 NoContent</c> sem corpo de resposta.
+        /// </remarks>
+        /// <param name="id">Identificador único da empresa a ser removida</param>
+        /// <param name="service">Instância de <see cref="CompanyService"/> responsável pela lógica de negócio</param>
+        /// <returns>Resposta HTTP indicando o resultado da operação.</returns>
+        /// <response code="204">Empresa removida com sucesso</response>
+        /// <response code="404">Empresa não encontrada</response>
+        group.MapDelete("{id}", async (
             [FromServices] CompanyService service, 
             Guid id
         ) =>

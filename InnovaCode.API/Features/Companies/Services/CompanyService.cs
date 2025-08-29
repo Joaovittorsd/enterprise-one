@@ -1,4 +1,4 @@
-﻿using Azure.Core;
+﻿
 using InnovaCode.API.Features.Companies.Mappers;
 using InnovaCode.API.Features.Companies.Requests;
 using InnovaCode.API.Features.Companies.Responses;
@@ -11,7 +11,10 @@ public class CompanyService
 {
     private readonly IRepositoryBase<Company> _repo;
 
-    public CompanyService(IRepositoryBase<Company> repo) => _repo = repo;
+    public CompanyService(IRepositoryBase<Company> repo)
+    {
+        _repo = repo;
+    }
 
     public async Task<IEnumerable<CompanyResponse>> GetCompaniesAsync(int skip, int take)
     {
@@ -19,7 +22,7 @@ public class CompanyService
         return CompanyMapper.EntityListToResponseList(companies);
     }
 
-    public async Task<CompanyResponse> GetCompanyByIdAsync(Guid id)
+    public async Task<CompanyResponse?> GetCompanyByIdAsync(Guid id)
     {
         var company = await _repo.GetByIdAsync(id);
         if (company is null) return null;

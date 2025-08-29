@@ -14,7 +14,8 @@ public static class DataExtensions
         services.AddDbContext<AppDbContext>(options =>
         {
             var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING");
-            options.UseSqlServer(connectionString);
+            options.UseSqlServer(connectionString)
+                    .UseLazyLoadingProxies();
         });
 
         return services;
@@ -24,6 +25,8 @@ public static class DataExtensions
     {
         services.AddScoped(typeof(IRepositoryBase<>), typeof(RepositoryBase<>));
         services.AddScoped<ICompanyRepository, CompanyRepository>();
+        services.AddScoped<ICategoryGroupRepository, CategoryGroupRepository>();
+        services.AddScoped<ICategoryRepository, CategoryRepository>();
         return services;
     }
 }

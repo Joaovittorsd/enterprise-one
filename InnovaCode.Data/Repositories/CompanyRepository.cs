@@ -6,5 +6,7 @@ namespace InnovaCode.Data.Repositories;
 
 public class CompanyRepository : RepositoryBase<Company>, ICompanyRepository
 {
-    public CompanyRepository(AppDbContext appDbContext) : base(appDbContext) { }
+    public CompanyRepository(AppDbContext appDbContext) : base(appDbContext) 
+    {
+    }
 }

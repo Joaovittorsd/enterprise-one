@@ -1,39 +1,23 @@
 ﻿using DotNetEnv;
 using InnovaCode.API.DependencyInjection;
+using InnovaCode.API.Features.Auths.Endpoints;
+using InnovaCode.API.Features.Categories.Endpoints;
+using InnovaCode.API.Features.CategoryGroups.Endpoints;
 using InnovaCode.API.Features.Companies.Endpoints;
 using InnovaCode.Data.Extensions;
-using Microsoft.OpenApi.Models;
-
-var env = Env.Load("../.env");
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(c =>
-{
-    c.SwaggerDoc("v1", new OpenApiInfo
-    {
-        Title = "Innova Code Tech API",
-        Version = "v1",
-        Description = "API desenvolvida para gerenciamento e integração dos serviços da Innova Code Tech 🚀",
-        Contact = new OpenApiContact
-        {
-            Name = "Innova Code Tech",
-            Url = new Uri("https://innovacodetech.com.br"),
-            Email = "vittor.sdbr@gmail.com"
-        },
-        License = new OpenApiLicense
-        {
-            Name = "MIT License",
-            Url = new Uri("https://opensource.org/licenses/MIT")
-        }
-    });
-});
+var env = Env.Load("../.env");
 
 builder.Services
     .AddEntityFramework()
     .AddApplicationServices()
-    .AddRepositories();
+    .AddRepositories()
+    .AddJwtAuthentication(builder.Configuration)
+    .AddSwaggerDocumentation()
+    .AddAuthorization();
+
 
 var app = builder.Build();
 
@@ -42,14 +26,18 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "API V1");
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "InnovaCode.API v1");
         c.RoutePrefix = string.Empty;
     });
 }
 
 app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
 
-// Endpoints
+app.AddAuthEndpoint();
 app.AddEndpointCompany();
+app.AddEndpointCategoryGroup();
+app.AddEndpointCategory();
 
 app.Run();
